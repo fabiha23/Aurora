@@ -46,96 +46,106 @@
 :root {
   --radius: 0.625rem;
 
-  /* Backgrounds */
-  --background: #1B1B1B;      /* dark stone walls */
-  --card: #2E2E2E;            /* stone card */
-  --card-foreground: #F5F5DC; /* ivory text */
+  /* Backgrounds / Base */
+  --background: #2B2B2B;      /* Soft Charcoal Gray */
+  --card: #1F1F1F;            /* Warm Off-Black */
+  --card-foreground: #F5F5DC; /* Ivory / Cream */
 
   /* Primary / Accent colors */
-  --primary: #6A0DAD;         /* royal purple */
-  --primary-foreground: #F5F5DC;
-  --secondary: #B22222;       /* crimson banners */
-  --secondary-foreground: #F5F5DC;
-  --accent: #D4AF37;          /* golden highlights */
-  --accent-foreground: #1B1B1B;
+  --primary: #7B9EA8;         /* Dusty Blue */
+  --primary-foreground: #F5F5DC; /* Ivory / Cream */
+  --secondary: #A680A5;       /* Muted Mauve */
+  --secondary-foreground: #F5F5DC; /* Ivory / Cream */
+  --accent: #D8A48F;          /* Soft Terracotta */
+  --accent-foreground: #1B1B1B; /* Dark text for contrast */
 
-  /* Muted / Neutral */
-  --muted: #2E2E2E;
-  --muted-foreground: #C0C0C0;
+  /* Text / Foreground */
+  --muted: #2E2E2E;           /* Soft Charcoal Gray (secondary background) */
+  --muted-foreground: #D3D3D3; /* Light Gray */
+
+  /* Highlights / Popover / Buttons */
+  --highlight: #B2C8B0;       /* Sage Green */
+  --highlight-foreground: #1B1B1B;
+  --popover: #B2C8B0;         /* Sage Green */
+  --popover-foreground: #1B1B1B;
 
   /* Borders / Rings */
-  --border: #6A0DAD;
-  --input: #2E2E2E;
-  --ring: #D4AF37;
+  --border: #D8A48F;          /* Soft Terracotta */
+  --input: #1F1F1F;           /* Warm Off-Black */
+  --ring: #D8A48F;            /* Soft Terracotta */
 
-  /* Destructive (alerts, deletes) */
-  --destructive: #B22222;
+  /* Destructive / Warning */
+  --destructive: #FF6F61;     /* Warm Coral */
 
   /* Sidebar */
-  --sidebar: #1B1B1B;
-  --sidebar-foreground: #F5F5DC;
-  --sidebar-primary: #6A0DAD;
+  --sidebar: #1B1B1B;               /* Warm Off-Black */
+  --sidebar-foreground: #F5F5DC;    /* Ivory / Cream */
+  --sidebar-primary: #7B9EA8;       /* Dusty Blue */
   --sidebar-primary-foreground: #F5F5DC;
-  --sidebar-accent: #D4AF37;
+  --sidebar-accent: #D8A48F;        /* Soft Terracotta */
   --sidebar-accent-foreground: #1B1B1B;
-  --sidebar-border: #6A0DAD;
-  --sidebar-ring: #D4AF37;
+  --sidebar-border: #A680A5;        /* Muted Mauve */
+  --sidebar-ring: #B2C8B0;          /* Sage Green */
 
-  /* Charts (optional, if you use them) */
-  --chart-1: #6A0DAD;
-  --chart-2: #B22222;
-  --chart-3: #D4AF37;
-  --chart-4: #8B0000;
-  --chart-5: #4B0082;
+  /* Charts (optional) */
+  --chart-1: #7B9EA8;  /* Dusty Blue */
+  --chart-2: #A680A5;  /* Muted Mauve */
+  --chart-3: #D8A48F;  /* Soft Terracotta */
+  --chart-4: #B2C8B0;  /* Sage Green */
+  --chart-5: #FF6F61;  /* Warm Coral */
 }
+
 
 
 .dark {
-  /* Backgrounds */
-  --background: #121212;        /* very dark stone */
-  --foreground: #F5F5DC;        /* ivory text */
-  --card: #1F1F1F;              /* darker card */
-  --card-foreground: #F5F5DC;
-  --popover: #2E2E2E;
-  --popover-foreground: #F5F5DC;
+  --background: #1F1F1F;         /* Warm Off-Black */
+  --card: #2B2B2B;               /* Soft Charcoal Gray */
+  --card-foreground: #F5F5DC;    /* Ivory / Cream */
 
   /* Primary / Accent colors */
-  --primary: #4B0082;           /* deep royal purple */
+  --primary: #7B9EA8;            /* Dusty Blue */
   --primary-foreground: #F5F5DC;
-  --secondary: #8B0000;         /* dark crimson */
+  --secondary: #A680A5;          /* Muted Mauve */
   --secondary-foreground: #F5F5DC;
-  --accent: #B8860B;            /* antique gold */
-  --accent-foreground: #121212;
+  --accent: #D8A48F;             /* Soft Terracotta */
+  --accent-foreground: #1B1B1B;
 
-  /* Muted / Neutral */
-  --muted: #2E2E2E;
-  --muted-foreground: #C0C0C0;
+  /* Text / Foreground */
+  --muted: #2E2E2E;              /* Soft Charcoal Gray */
+  --muted-foreground: #D3D3D3;   /* Light Gray */
+
+  /* Highlights / Popover / Buttons */
+  --highlight: #B2C8B0;          /* Sage Green */
+  --highlight-foreground: #1B1B1B;
+  --popover: #B2C8B0;            /* Sage Green */
+  --popover-foreground: #1B1B1B;
 
   /* Borders / Rings */
-  --border: #4B0082;
-  --input: #2E2E2E;
-  --ring: #B8860B;
+  --border: #D8A48F;             /* Soft Terracotta */
+  --input: #2B2B2B;              /* Soft Charcoal Gray */
+  --ring: #D8A48F;               /* Soft Terracotta */
 
-  /* Destructive */
-  --destructive: #8B0000;
+  /* Destructive / Warning */
+  --destructive: #FF6F61;        /* Warm Coral */
 
   /* Sidebar */
-  --sidebar: #1F1F1F;
-  --sidebar-foreground: #F5F5DC;
-  --sidebar-primary: #4B0082;
+  --sidebar: #2B2B2B;               /* Soft Charcoal Gray */
+  --sidebar-foreground: #F5F5DC;    /* Ivory / Cream */
+  --sidebar-primary: #7B9EA8;       /* Dusty Blue */
   --sidebar-primary-foreground: #F5F5DC;
-  --sidebar-accent: #B8860B;
-  --sidebar-accent-foreground: #121212;
-  --sidebar-border: #4B0082;
-  --sidebar-ring: #B8860B;
+  --sidebar-accent: #D8A48F;        /* Soft Terracotta */
+  --sidebar-accent-foreground: #1B1B1B;
+  --sidebar-border: #A680A5;        /* Muted Mauve */
+  --sidebar-ring: #B2C8B0;          /* Sage Green */
 
-  /* Charts */
-  --chart-1: #4B0082;
-  --chart-2: #8B0000;
-  --chart-3: #B8860B;
-  --chart-4: #6A0DAD;
-  --chart-5: #4B0082;
+  /* Charts (optional) */
+  --chart-1: #7B9EA8;  /* Dusty Blue */
+  --chart-2: #A680A5;  /* Muted Mauve */
+  --chart-3: #D8A48F;  /* Soft Terracotta */
+  --chart-4: #B2C8B0;  /* Sage Green */
+  --chart-5: #FF6F61;  /* Warm Coral */
 }
+
 
 
 @layer base {
