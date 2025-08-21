@@ -47,41 +47,41 @@
   --radius: 0.625rem;
 
   /* Backgrounds / Base */
-  --background: #2B2B2B;      /* Soft Charcoal Gray */
-  --card: #1F1F1F;            /* Warm Off-Black */
-  --card-foreground: #F5F5DC; /* Ivory / Cream */
+  --background: #FAF9F6;      /* Warm Off-White (parchment-like) */
+  --card: #FFFFFF;            /* Clean White card */
+  --card-foreground: #2B2B2B; /* Charcoal Gray text */
 
   /* Primary / Accent colors */
   --primary: #7B9EA8;         /* Dusty Blue */
-  --primary-foreground: #F5F5DC; /* Ivory / Cream */
+  --primary-foreground: #FFFFFF; /* White text for contrast */
   --secondary: #A680A5;       /* Muted Mauve */
-  --secondary-foreground: #F5F5DC; /* Ivory / Cream */
+  --secondary-foreground: #FFFFFF;
   --accent: #D8A48F;          /* Soft Terracotta */
-  --accent-foreground: #1B1B1B; /* Dark text for contrast */
+  --accent-foreground: #1B1B1B;
 
   /* Text / Foreground */
-  --muted: #2E2E2E;           /* Soft Charcoal Gray (secondary background) */
-  --muted-foreground: #D3D3D3; /* Light Gray */
+  --muted: #F0F0F0;           /* Very Light Gray */
+  --muted-foreground: #555555; /* Medium Gray text */
 
   /* Highlights / Popover / Buttons */
   --highlight: #B2C8B0;       /* Sage Green */
   --highlight-foreground: #1B1B1B;
-  --popover: #B2C8B0;         /* Sage Green */
-  --popover-foreground: #1B1B1B;
+  --popover: #FFFBEA;         /* Pale Gold (soft highlight) */
+  --popover-foreground: #2B2B2B;
 
   /* Borders / Rings */
   --border: #D8A48F;          /* Soft Terracotta */
-  --input: #1F1F1F;           /* Warm Off-Black */
-  --ring: #D8A48F;            /* Soft Terracotta */
+  --input: #FFFFFF;           /* White fields */
+  --ring: #7B9EA8;            /* Dusty Blue ring focus */
 
   /* Destructive / Warning */
   --destructive: #FF6F61;     /* Warm Coral */
 
   /* Sidebar */
-  --sidebar: #1B1B1B;               /* Warm Off-Black */
-  --sidebar-foreground: #F5F5DC;    /* Ivory / Cream */
+  --sidebar: #F5F5F0;               /* Soft Cream */
+  --sidebar-foreground: #2B2B2B;    /* Charcoal Gray */
   --sidebar-primary: #7B9EA8;       /* Dusty Blue */
-  --sidebar-primary-foreground: #F5F5DC;
+  --sidebar-primary-foreground: #FFFFFF;
   --sidebar-accent: #D8A48F;        /* Soft Terracotta */
   --sidebar-accent-foreground: #1B1B1B;
   --sidebar-border: #A680A5;        /* Muted Mauve */
@@ -94,6 +94,7 @@
   --chart-4: #B2C8B0;  /* Sage Green */
   --chart-5: #FF6F61;  /* Warm Coral */
 }
+
 
 
 

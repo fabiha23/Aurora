@@ -1,38 +1,54 @@
+"use client";
 import Link from "next/link";
 import { ModeToggle } from "./ui/theme-toggle";
-import logo from "../../public/capital-a-removebg-preview.png"
+import logo from "../../public/logo.png";
 import Image from "next/image";
+import MobileNav from "./MobileNav";
 
 const Navbar = () => {
   return (
-    <nav className="  py-4 px-6 flex justify-between items-center">
-      {/* Logo / Brand */}
-      <h2 className="text-xl font-semibold flex items-end"><Image src={logo} alt="logo"></Image><span className="-ml-1 text-accent">urora Gallery</span></h2>
+    <nav className="py-4 px-6 flex justify-between items-center relative bg-secondary z-50">
+      {/* Logo */}
+      <h2 className="text-xl font-semibold flex items-end">
+        <Image src={logo} alt="logo" className="w-7" />
+        <span className="-ml-1 hidden sm:block text-popover dark:text-popover">
+          urora
+        </span>
+      </h2>
+      <MobileNav></MobileNav>
 
-      {/* Navigation Links */}
-      <ul className="flex gap-4 items-center text-lg font-semibold">
+      {/* Desktop Menu */}
+      <ul className="hidden sm:flex gap-6 items-center text-lg font-medium text-popover dark:text-popover">
         <li>
           <Link
             href="/products"
-            className="text-primary hover:text-accent transition-colors duration-200"
+            className="hover:text-accent transition-colors duration-200"
           >
             Products
           </Link>
         </li>
         <li>
           <Link
+            href="/about"
+            className="hover:text-accent transition-colors duration-200"
+          >
+            About Us
+          </Link>
+        </li>
+        <li>
+          <Link
             href="/login"
-            className="text-secondary hover:text-accent transition-colors duration-200"
+            className="hover:text-accent transition-colors duration-200"
           >
             Login
           </Link>
         </li>
-        <ModeToggle></ModeToggle>
+        <li className="text-black">
+          <ModeToggle />
+        </li>
       </ul>
     </nav>
   );
 };
-
-{/* <a href="https://www.flaticon.com/free-icons/letter-a" title="letter a icons">Letter a icons created by NajmunNahar - Flaticon</a> */}
 
 export default Navbar;
