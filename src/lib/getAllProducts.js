@@ -1,9 +1,9 @@
-export default async function getAllProducts() {
+export default async function getAllProducts(limit = 0) {
   try {
-    const res = await fetch("http://localhost:3000/api/products", {
+    const res = await fetch(`http://localhost:3000/api/products?limit=${limit}`, {
       next: { revalidate: 10 },
     });
-    if (!res.ok) throw new Error("Failed to fetch products");
+    if (!res.ok) console.log("failed to fetch");;
     return res.json();
   } catch (error) {
     console.error(error);

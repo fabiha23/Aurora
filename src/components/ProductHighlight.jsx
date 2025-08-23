@@ -5,8 +5,8 @@ import ReUsableButton from "./ui/ReUsableButton";
 import getAllProducts from "@/lib/getAllProducts";
 
 const ProductHighlight = async () => {
-  const highlights = await getAllProducts()
-  
+  const highlights = await getAllProducts(4);
+
   return (
     <section className="py-16 bg-background">
       <div className=" text-center">
@@ -34,7 +34,7 @@ const ProductHighlight = async () => {
                   className="w-full h-60 object-cover"
                 />
               </div>
-              
+
               <div className="p-5 flex flex-col flex-grow">
                 <h3 className="text-lg font-semibold text-foreground mb-2">
                   {item.name}
@@ -42,14 +42,13 @@ const ProductHighlight = async () => {
                 <p className="text-sm text-muted-foreground line-clamp-3 flex-grow">
                   {item.description}
                 </p>
-                
+
                 <div className="mt-2">
-                  <Link href={`/products/${item._id}`}                       className="flex justify-center"
->
-                    <ReUsableButton 
-                      variant="secondary" 
-                      withIcon
-                    >
+                  <Link
+                    href={`/products/${item._id}`}
+                    className="flex justify-center"
+                  >
+                    <ReUsableButton variant="secondary" withIcon>
                       Shop Now
                     </ReUsableButton>
                   </Link>

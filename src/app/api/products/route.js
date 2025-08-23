@@ -1,15 +1,25 @@
 import dbconnect from "@/lib/dbconnect";
 
-export async function GET() {
+export async function GET(req) {
   try {
-    const productsCollection = dbconnect("products");
-    const products = await productsCollection.find({}).toArray();
-    return Response.json(products);
+    const url = new URL(req.url);
+    const limit = parseInt(url.searchParams.get("limit")) || 0;
+    const collection = dbconnect("products");
+    
+    let productsQuery = collection.find({});
+    if (limit > 0) productsQuery = productsQuery.limit(limit);
+
+    const products = await productsQuery.toArray();
+
+    return new Response(JSON.stringify(products), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    });
   } catch (error) {
-    console.error(error);
     return new Response(JSON.stringify({ success: false, error: error.message }), { status: 500 });
   }
 }
+
 
 export async function POST(req) {
   try {
