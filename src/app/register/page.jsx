@@ -6,57 +6,62 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { signIn } from "next-auth/react";
+import swal from "sweetalert2"; // optional, if you want alerts
 
 const Register = () => {
   const router = useRouter();
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    password: "",
-    confirmPassword: "",
-  });
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.id]: e.target.value });
-  };
-
-  const handleSubmit = async (e) => {
+  const handleRegister = async (e) => {
     e.preventDefault();
-    setError("");
+    setLoading(true);
 
-    if (formData.password !== formData.confirmPassword) {
-      setError("Passwords do not match");
+    const form = e.target;
+    const name = form.name.value;
+    const email = form.email.value;
+    const password = form.password.value;
+    const confirmPassword = form["confirm-password"].value;
+
+    if (password !== confirmPassword) {
+      swal("Error", "Passwords do not match", "error");
+      setLoading(false);
       return;
     }
 
-    setLoading(true);
     try {
       const res = await fetch("/api/signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          password: formData.password,
-        }),
+        body: JSON.stringify({ name, email, password }),
       });
 
       const data = await res.json();
-      setLoading(false);
 
       if (!res.ok) {
-        setError(data.error || "Something went wrong");
+        swal("Error", data.error || "Something went wrong", "error");
+        setLoading(false);
         return;
       }
 
-      // Redirect to login page after successful registration
-      router.push("/products");
+      // Automatically sign in after successful registration
+      const result = await signIn("credentials", {
+        redirect: false,
+        email,
+        password,
+      });
+
+      if (result?.ok) {
+        router.push("/products"); 
+      } else {
+        swal("Error", "Failed to login after registration", "error");
+      }
+
     } catch (err) {
-      setLoading(false);
-      setError("Failed to register. Please try again.");
       console.error(err);
+      swal("Error", "Something went wrong", "error");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -72,80 +77,33 @@ const Register = () => {
           </p>
         </CardHeader>
         <CardContent>
-          <form className="space-y-4" onSubmit={handleSubmit}>
+          <form className="space-y-4" onSubmit={handleRegister}>
             {/* Name */}
             <div className="space-y-2">
-              <Label htmlFor="name" className="text-foreground/80">
-                Full Name
-              </Label>
-              <Input
-                id="name"
-                type="text"
-                placeholder="Enter your full name"
-                required
-                value={formData.name}
-                onChange={handleChange}
-                className="rounded-md bg-white/70 text-foreground border border-border focus:border-primary focus:ring-1 focus:ring-primary"
-              />
+              <Label htmlFor="name" className="text-foreground/80">Full Name</Label>
+              <Input className="border-border" id="name" type="text" placeholder="Enter your full name" required />
             </div>
 
             {/* Email */}
             <div className="space-y-2">
-              <Label htmlFor="email" className="text-foreground/80">
-                Email
-              </Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="Enter your email"
-                required
-                value={formData.email}
-                onChange={handleChange}
-                className="rounded-md bg-white/70 text-foreground border border-border focus:border-primary focus:ring-1 focus:ring-primary"
-              />
+              <Label htmlFor="email" className="text-foreground/80">Email</Label>
+              <Input className="border-border" id="email" type="email" placeholder="Enter your email" required />
             </div>
 
             {/* Password */}
             <div className="space-y-2">
-              <Label htmlFor="password" className="text-foreground/80">
-                Password
-              </Label>
-              <Input
-                id="password"
-                type="password"
-                placeholder="Enter your password"
-                required
-                value={formData.password}
-                onChange={handleChange}
-                className="rounded-md bg-white/70 text-foreground border border-border focus:border-primary focus:ring-1 focus:ring-primary"
-              />
+              <Label htmlFor="password" className="text-foreground/80">Password</Label>
+              <Input className="border-border" id="password" type="password" placeholder="Enter your password" required />
             </div>
 
             {/* Confirm Password */}
             <div className="space-y-2">
-              <Label htmlFor="confirmPassword" className="text-foreground/80">
-                Confirm Password
-              </Label>
-              <Input
-                id="confirmPassword"
-                type="password"
-                placeholder="Confirm your password"
-                required
-                value={formData.confirmPassword}
-                onChange={handleChange}
-                className="rounded-md bg-white/70 text-foreground border border-border focus:border-primary focus:ring-1 focus:ring-primary"
-              />
+              <Label htmlFor="confirm-password" className="text-foreground/80">Confirm Password</Label>
+              <Input className="border-border" id="confirm-password" type="password" placeholder="Confirm your password" required />
             </div>
 
-            {/* Error message */}
-            {error && <p className="text-red-500 text-sm">{error}</p>}
-
             {/* Submit */}
-            <Button
-              type="submit"
-              disabled={loading}
-              className="w-full rounded-md py-2 font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
-            >
+            <Button type="submit" className="w-full rounded-md py-2 font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors" disabled={loading}>
               {loading ? "Registering..." : "Register"}
             </Button>
 
@@ -159,12 +117,7 @@ const Register = () => {
             {/* Login Link */}
             <p className="text-sm text-center text-muted-foreground/80">
               Already have an account?
-              <Link
-                href="/login"
-                className="font-medium text-primary hover:underline ml-1"
-              >
-                Login
-              </Link>
+              <Link href="/login" className="font-medium text-primary hover:underline"> Login</Link>
             </p>
           </form>
         </CardContent>

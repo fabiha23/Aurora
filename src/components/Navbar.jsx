@@ -52,7 +52,7 @@ const Navbar = () => {
           <>
             <li>
               <Link
-                href="/dashboard"
+                href="/dasboard"
                 className="hover:text-accent transition-colors duration-200"
               >
                 Dashboard
