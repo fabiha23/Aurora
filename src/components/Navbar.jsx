@@ -6,7 +6,7 @@ import Image from "next/image";
 
 const Navbar = () => {
   return (
-    <nav className="py-4 px-6 flex justify-between items-center  bg-secondary">
+    <nav className="py-4 flex justify-between items-center  bg-secondary">
       {/* Logo */}
       <Link href="/">
         <h2 className="text-2xl font-semibold flex items-center">

@@ -11,7 +11,7 @@ const ReUsableButton = ({
   return (
     <button
       onClick={onClick}
-      className={`flex items-center font-semibold gap-2 px-4 py-2 rounded-full transition-all duration-200 border-2
+      className={`flex items-center font-semibold gap-2 px-5 py-1 rounded-full transition-all duration-200 border-2
         ${
           variant === "primary"
             ? " text-foreground border-primary hover:bg-primary hover:text-secondary-foreground"

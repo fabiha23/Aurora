@@ -1,68 +1,60 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import dbconnect from "@/lib/dbconnect";
+import ReUsableButton from "./ui/ReUsableButton";
 
-const highlights = [
-  {
-    id: 1,
-    name: "Eyeshadow Palette",
-    description: "Blend vibrant shades for a bold and flawless look.",
-    image: "/images/eyeshadow.jpg", // put your own image in public/images
-  },
-  {
-    id: 2,
-    name: "Matte Lipstick",
-    description: "Long-lasting color that defines your perfect pout.",
-    image: "/images/lipstick.jpg",
-  },
-  {
-    id: 3,
-    name: "Glow Highlighter",
-    description: "Radiance in every stroke for your timeless glow.",
-    image: "/images/highlighter.jpg",
-  },
-];
-
-const ProductHighlight = () => {
+const ProductHighlight = async () => {
+  const productsCollection = dbconnect("products");
+  const highlights = await productsCollection.find({}).limit(4).toArray();
+  
   return (
-    <section className="py-16 px-6 md:px-20 bg-background">
-      <div className="max-w-7xl mx-auto text-center">
+    <section className="py-16 bg-background">
+      <div className=" text-center">
         <h2 className="text-3xl font-bold text-foreground mb-4">
-          Featured Products
+          Product Highlights
         </h2>
-        <p className="text-muted-foreground mb-10">
+        <p className="text-muted-foreground mb-10 max-w-2xl mx-auto">
           Discover our best-selling beauty essentials, crafted to enhance your
           natural glow.
         </p>
 
         {/* Highlight Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {highlights.map((item) => (
             <div
-              key={item.id}
-              className="bg-card shadow-lg rounded-2xl overflow-hidden hover:shadow-xl transition"
+              key={item._id}
+              className="bg-card border border-ring/50 rounded-xl overflow-hidden hover:shadow-lg transition-all duration-300 flex flex-col h-full"
             >
-              <div className="relative h-52 w-full">
+              <div className="relative overflow-hidden">
                 <Image
                   src={item.image}
                   alt={item.name}
-                  fill
-                  className="object-cover"
+                  width={400}
+                  height={300}
+                  className="w-full h-60 object-cover"
                 />
               </div>
-              <div className="p-5">
-                <h3 className="text-lg font-semibold text-foreground">
+              
+              <div className="p-5 flex flex-col flex-grow">
+                <h3 className="text-lg font-semibold text-foreground mb-2">
                   {item.name}
                 </h3>
-                <p className="text-sm text-muted-foreground mt-2">
+                <p className="text-sm text-muted-foreground line-clamp-3 flex-grow">
                   {item.description}
                 </p>
-                <Link
-                  href="/products"
-                  className="inline-block mt-4 text-accent font-medium hover:underline"
-                >
-                  Shop Now →
-                </Link>
+                
+                <div className="mt-2">
+                  <Link href={`/products/${item._id}`}                       className="flex justify-center"
+>
+                    <ReUsableButton 
+                      variant="secondary" 
+                      withIcon
+                    >
+                      Shop Now
+                    </ReUsableButton>
+                  </Link>
+                </div>
               </div>
             </div>
           ))}
