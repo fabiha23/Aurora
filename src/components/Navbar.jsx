@@ -3,10 +3,14 @@ import Link from "next/link";
 import { ModeToggle } from "./ui/theme-toggle";
 import logo from "../../public/logo.png";
 import Image from "next/image";
+import { useSession, signOut } from "next-auth/react";
 
 const Navbar = () => {
+  const { data: session, status } = useSession();
+  console.log(status);
+
   return (
-    <nav className="py-4 flex justify-between items-center  bg-secondary">
+    <nav className="py-4 flex justify-between items-center bg-secondary">
       {/* Logo */}
       <Link href="/">
         <h2 className="text-2xl font-semibold flex items-center">
@@ -43,14 +47,37 @@ const Navbar = () => {
             About Us
           </Link>
         </li>
-        <li>
-          <Link
-            href="/login"
-            className=" border-secondary-foreground border-1 py-1.5 px-3 rounded-md hover:bg-accent transition-all duration-200"
-          >
-            Login
-          </Link>
-        </li>
+
+        {status === "authenticated" ? (
+          <>
+            <li>
+              <Link
+                href="/dashboard"
+                className="hover:text-accent transition-colors duration-200"
+              >
+                Dashboard
+              </Link>
+            </li>
+            <li>
+              <button
+                onClick={() => signOut()}
+                className="border-secondary-foreground border-1 py-1.5 px-3 rounded-md hover:bg-accent transition-all duration-200"
+              >
+                Logout
+              </button>
+            </li>
+          </>
+        ) : (
+          <li>
+            <Link
+              href="/login"
+              className="border-secondary-foreground border-1 py-1.5 px-3 rounded-md hover:bg-accent transition-all duration-200"
+            >
+              Login
+            </Link>
+          </li>
+        )}
+
         <li className="text-black">
           <ModeToggle />
         </li>

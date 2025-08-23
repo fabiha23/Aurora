@@ -1,5 +1,6 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
+import { signIn } from "next-auth/react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -7,8 +8,32 @@ import { Label } from "@/components/ui/label";
 import Link from "next/link";
 
 const Login = () => {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+
+    const res = await signIn("credentials", {
+      redirect: false,
+      email,
+      password,
+    });
+
+    setLoading(false);
+
+    if (res?.error) {
+      alert("Login failed: " + res.error);
+    } else {
+      alert("Login successful!");
+      window.location.href = "/"; // redirect to home page
+    }
+  };
+
   return (
-    <div className="flex justify-center items-center py-6 bg-background px-4">
+    <div className="flex justify-center items-center py-6 bg-background px-4 min-h-screen">
       {/* Glass Card */}
       <Card className="w-full max-w-md bg-transparent backdrop-blur-md border border-border rounded-xl shadow-lg">
         <CardHeader className="text-center pb-2">
@@ -20,7 +45,7 @@ const Login = () => {
           </p>
         </CardHeader>
         <CardContent>
-          <form className="space-y-4">
+          <form className="space-y-4" onSubmit={handleSubmit}>
             {/* Email */}
             <div className="space-y-2">
               <Label htmlFor="email" className="text-foreground/80">
@@ -31,7 +56,9 @@ const Login = () => {
                 type="email"
                 placeholder="Enter your email"
                 required
-                className="rounded-md bg-white/70 text-popover border border-border focus:border-primary focus:ring-1 focus:ring-primary"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="rounded-md bg-white/70 text-foreground border border-border focus:border-primary focus:ring-1 focus:ring-primary"
               />
             </div>
 
@@ -45,7 +72,9 @@ const Login = () => {
                 type="password"
                 placeholder="Enter your password"
                 required
-                className="rounded-md bg-white/70 text-popover border border-border focus:border-primary focus:ring-1 focus:ring-primary"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="rounded-md bg-white/70 text-foreground border border-border focus:border-primary focus:ring-1 focus:ring-primary"
               />
             </div>
 
@@ -65,8 +94,9 @@ const Login = () => {
             <Button
               type="submit"
               className="w-full rounded-md py-2 font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
+              disabled={loading}
             >
-              Login
+              {loading ? "Logging in..." : "Login"}
             </Button>
 
             {/* Divider */}
@@ -78,7 +108,7 @@ const Login = () => {
 
             {/* Register Link */}
             <p className="text-sm text-center text-muted-foreground/80">
-              Don't have an account?
+              Don't have an account?{" "}
               <Link
                 href="/register"
                 className="font-medium text-primary hover:underline"
