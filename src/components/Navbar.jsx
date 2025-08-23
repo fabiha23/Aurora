@@ -3,22 +3,30 @@ import Link from "next/link";
 import { ModeToggle } from "./ui/theme-toggle";
 import logo from "../../public/logo.png";
 import Image from "next/image";
-import MobileNav from "./MobileNav";
 
 const Navbar = () => {
   return (
-    <nav className="py-4 px-6 flex justify-between items-center relative bg-secondary z-50">
+    <nav className="py-4 px-6 flex justify-between items-center  bg-secondary">
       {/* Logo */}
-      <h2 className="text-xl font-semibold flex items-end">
-        <Image src={logo} alt="logo" className="w-7" />
-        <span className="-ml-1 hidden sm:block text-popover dark:text-popover">
-          urora
-        </span>
-      </h2>
-      <MobileNav></MobileNav>
+      <Link href="/">
+        <h2 className="text-2xl font-semibold flex items-center">
+          <Image src={logo} alt="logo" className="w-7" />
+          <span className="-ml-1 hidden sm:block text-secondary-foreground ">
+            urora
+          </span>
+        </h2>
+      </Link>
 
       {/* Desktop Menu */}
-      <ul className="hidden sm:flex gap-6 items-center text-lg font-medium text-popover dark:text-popover">
+      <ul className="hidden sm:flex gap-6 items-center text-lg font-medium text-secondary-foreground ">
+        <li>
+          <Link
+            href="/"
+            className="hover:text-accent transition-colors duration-200"
+          >
+            Home
+          </Link>
+        </li>
         <li>
           <Link
             href="/products"

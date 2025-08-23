@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Aurora Eyeshadow Palette",
+    "description": "A 10-shade eyeshadow palette with matte and shimmer finishes, perfect for day and night looks.",
+    "price": 25.99,
+    "image": "https://i.ibb.co.com/mFy4H7wc/marianela-5-Us84s7blq8-unsplash.jpg",
+    "category": "Eyes"
+  },
+  {
+    "name": "Velvet Matte Lipstick",
+    "description": "Long-lasting matte lipstick with rich pigmentation and a smooth velvet finish.",
+    "price": 18.50,
+    "image": "https://i.ibb.co.com/LdzcJ0y5/marek-studzinski-mzst-Xk-KH8-DI-unsplash.jpg",
+    "category": "Lips"
+  },
+  {
+    "name": "HydraGlow Foundation",
+    "description": "Lightweight liquid foundation with medium coverage that hydrates and gives a radiant glow.",
+    "price": 35.00,
+    "image": "https://i.ibb.co.com/rGFc3w8b/hitesh-dewasi-9-YW-W7cj-Hkg-unsplash.jpg",
+    "category": "Face"
+  },
+  {
+    "name": "Sculpt & Shine Highlighter",
+    "description": "Pressed powder highlighter for a natural glow or buildable shimmer.",
+    "price": 22.00,
+    "image": "https://i.ibb.co.com/DggZyRBD/kelsey-k-umc-KOx-YZle-E-unsplash.jpg",
+    "category": "Face"
+  },
+  {
+    "name": "Lash Luxe Mascara",
+    "description": "Volumizing and lengthening mascara with a smudge-proof formula.",
+    "price": 19.99,
+    "image": "https://i.ibb.co.com/5hZDtKVc/ashley-piszek-2avq-IBH252-Y-unsplash.jpg",
+    "category": "Eyes"
+  },
+  {
+    "name": "Rosé Blush Compact",
+    "description": "Soft powder blush that blends seamlessly and adds a natural flush of color.",
+    "price": 16.00,
+    "image": "https://i.ibb.co.com/35vhdTVq/evangeline-sarney-Eyrji-JAw-Lj-Q-unsplash.jpg",
+    "category": "Face"
+  }
+]
