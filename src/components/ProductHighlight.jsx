@@ -1,12 +1,11 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import dbconnect from "@/lib/dbconnect";
 import ReUsableButton from "./ui/ReUsableButton";
+import getAllProducts from "@/lib/getAllProducts";
 
 const ProductHighlight = async () => {
-  const productsCollection = dbconnect("products");
-  const highlights = await productsCollection.find({}).limit(4).toArray();
+  const highlights = await getAllProducts()
   
   return (
     <section className="py-16 bg-background">

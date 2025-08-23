@@ -1,12 +1,12 @@
 import ReUsableButton from "@/components/ui/ReUsableButton";
 import dbconnect from "@/lib/dbconnect";
+import getAllProducts from "@/lib/getAllProducts";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
 const Products = async () => {
-  const productsCollection = dbconnect("products");
-  const products = await productsCollection.find({}).toArray();
+  const products = await getAllProducts()
 
   return (
     <div className="max-w-8xl xl:mx-auto xl:px-9 lg:px-6 mx-3 py-8">
