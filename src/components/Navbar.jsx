@@ -38,7 +38,7 @@ const Navbar = () => {
         <li>
           <Link
             href="/about"
-            className="hover:text-accent transition-colors duration-200"
+            className="hover:text-accent  transition-colors duration-200"
           >
             About Us
           </Link>
@@ -46,7 +46,7 @@ const Navbar = () => {
         <li>
           <Link
             href="/login"
-            className="hover:text-accent transition-colors duration-200"
+            className=" border-secondary-foreground border-1 py-1.5 px-3 rounded-md hover:bg-accent transition-all duration-200"
           >
             Login
           </Link>
