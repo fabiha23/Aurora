@@ -8,6 +8,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import swal from "sweetalert2"; // optional, if you want alerts
+import Swal from "sweetalert2";
 
 const Register = () => {
   const router = useRouter();
@@ -52,7 +53,14 @@ const Register = () => {
       });
 
       if (result?.ok) {
-        router.push("/products"); 
+        Swal.fire({
+                    title: 'Account Created!',
+                    icon: 'success',
+                    timer: 3000,
+                    confirmButtonColor: '#10B981'
+                });
+        router.push("/products");
+
       } else {
         swal("Error", "Failed to login after registration", "error");
       }

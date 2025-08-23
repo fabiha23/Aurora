@@ -1,12 +1,18 @@
 export default async function getAllProducts(limit = 0) {
   try {
-    const res = await fetch(`http://localhost:3000/api/products?limit=${limit}`, {
+    const baseUrl = process.env.NEXTAUTH_URL || ""; // fallback to relative path
+    const res = await fetch(`${baseUrl}/api/products?limit=${limit}`, {
       next: { revalidate: 10 },
     });
-    if (!res.ok) console.log("failed to fetch");;
+
+    if (!res.ok) {
+      console.log("failed to fetch");
+      return [];
+    }
+
     return res.json();
   } catch (error) {
     console.error(error);
-    return []; 
+    return [];
   }
 }

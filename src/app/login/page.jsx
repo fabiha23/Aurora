@@ -25,9 +25,19 @@ const Login = () => {
     setLoading(false);
 
     if (res?.error) {
-      alert("Login failed: " + res.error);
+      Swal.fire({
+        title: "Login Fail!",
+        icon: "error",
+        timer: 3000,
+        confirmButtonColor: "#10B981",
+      });
     } else {
-      alert("Login successful!");
+      Swal.fire({
+        title: "Logged In!",
+        icon: "success",
+        timer: 3000,
+        confirmButtonColor: "#10B981",
+      });
       window.location.href = "/"; // redirect to home page
     }
   };
@@ -85,7 +95,10 @@ const Login = () => {
                 id="remember"
                 className="h-4 w-4 rounded accent-primary"
               />
-              <Label htmlFor="remember" className="text-sm text-muted-foreground/80">
+              <Label
+                htmlFor="remember"
+                className="text-sm text-muted-foreground/80"
+              >
                 Remember me
               </Label>
             </div>
@@ -102,7 +115,9 @@ const Login = () => {
             {/* Divider */}
             <div className="relative flex items-center py-4">
               <div className="flex-grow border-t border-border"></div>
-              <span className="flex-shrink mx-4 text-sm text-muted-foreground/80">or</span>
+              <span className="flex-shrink mx-4 text-sm text-muted-foreground/80">
+                or
+              </span>
               <div className="flex-grow border-t border-border"></div>
             </div>
 
