@@ -10,7 +10,7 @@ It allows users to **browse products, register/login, and manage products via a 
 - **Tailwind CSS**
 - **shadcn/ui** components
 - **NextAuth.js** for authentication
-- **MongoDB / Mongoose** (for backend database)
+- **MongoDB** 
 
 ---
 
